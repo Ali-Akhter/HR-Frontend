@@ -1,0 +1,205 @@
+﻿HR-FRONTEND CONTEXT FOR DEEPSEEK
+Project root: I:\HR-frontend\hr-frontend
+Generated: 2026-12-31 01:16:35
+
+================================================================================
+FILE: src\api\employees.ts
+================================================================================
+
+
+================================================================================
+FILE: src\types\employee.ts
+================================================================================
+
+
+================================================================================
+FILE: src\pages\employees\EmployeeListPage.tsx
+================================================================================
+
+
+================================================================================
+FILE: src\pages\employees\EmployeeCreatePage.tsx
+================================================================================
+
+
+================================================================================
+FILE: src\pages\employees\EmployeeDetailPage.tsx
+================================================================================
+
+
+================================================================================
+FILE: package.json
+================================================================================
+{
+  "name": "hr-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
+    "axios": "^1.23.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.98.0",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5"
+  }
+}
+
+
+================================================================================
+FILE: src\components\common\PageHeader.tsx
+================================================================================
+
+
+================================================================================
+FILE: src\components\common\LoadingSpinner.tsx
+================================================================================
+// src/components/common/LoadingSpinner.tsx
+import { Box, CircularProgress, Typography } from "@mui/material";
+
+export default function LoadingSpinner({ label = "Loading..." }: { label?: string }) {
+  return (
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        minHeight: "60vh",
+        gap: 2,
+      }}
+    >
+      <CircularProgress />
+      <Typography variant="body2" color="text.secondary">
+        {label}
+      </Typography>
+    </Box>
+  );
+}
+
+================================================================================
+FILE: src\components\common\ConfirmDialog.tsx
+================================================================================
+
+
+================================================================================
+FILE: src\routes\AppRoutes.tsx
+================================================================================
+// src/routes/AppRoutes.tsx
+import type { ReactNode } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { useAuthContext } from "../hooks/AuthContext";
+import LoginPage from "../pages/auth/LoginPage";
+import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage";
+import ResetPasswordPage from "../pages/auth/ResetPasswordPage";
+import SettingsPage from "../pages/settings/SettingsPage";
+import { DashboardPage } from "../pages/dashboard/DashboardPage";
+import DashboardLayout from "../components/layout/DashboardLayout";
+import LoadingSpinner from "../components/common/LoadingSpinner";
+
+function RequireAuth({ children }: { children: ReactNode }) {
+  const { isAuthenticated, loading } = useAuthContext();
+  const location = useLocation();
+
+  if (loading) return <LoadingSpinner label="Checking session..." />;
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace state={{ from: location }} />;
+  }
+  return <>{children}</>;
+}
+
+export default function AppRoutes() {
+  return (
+    <Routes>
+      {/* Public */}
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
+
+      {/* Protected */}
+      <Route
+        path="/"
+        element={
+          <RequireAuth>
+            <DashboardLayout />
+          </RequireAuth>
+        }
+      >
+        <Route index element={<Navigate to="/dashboard" replace />} />
+        <Route path="dashboard" element={<DashboardPage />} />
+        <Route path="settings" element={<SettingsPage />} />
+      </Route>
+
+      {/* Fallback */}
+      <Route path="*" element={<Navigate to="/dashboard" replace />} />
+    </Routes>
+  );
+}
+
+================================================================================
+FILE: src\pages\dashboard\DashboardPage.tsx
+================================================================================
+// src/pages/dashboard/DashboardPage.tsx
+import { Box, Card, CardContent, Stack, Typography } from "@mui/material";
+
+export function DashboardPage() {
+  return (
+    <Box>
+      <Typography variant="h4" sx={{ fontWeight: 600, mb: 2 }}>
+        Dashboard
+      </Typography>
+
+      <Stack direction="row" spacing={2} sx={{ flexWrap: "wrap" }}>
+        <Card sx={{ minWidth: 220 }}>
+          <CardContent>
+            <Typography variant="body2" color="text.secondary">
+              Employees
+            </Typography>
+            <Typography variant="h5" sx={{ fontWeight: 600 }}>
+              0
+            </Typography>
+          </CardContent>
+        </Card>
+
+        <Card sx={{ minWidth: 220 }}>
+          <CardContent>
+            <Typography variant="body2" color="text.secondary">
+              Departments
+            </Typography>
+            <Typography variant="h5" sx={{ fontWeight: 600 }}>
+              0
+            </Typography>
+          </CardContent>
+        </Card>
+
+        <Card sx={{ minWidth: 220 }}>
+          <CardContent>
+            <Typography variant="body2" color="text.secondary">
+              Open Positions
+            </Typography>
+            <Typography variant="h5" sx={{ fontWeight: 600 }}>
+              0
+            </Typography>
+          </CardContent>
+        </Card>
+      </Stack>
+    </Box>
+  );
+}

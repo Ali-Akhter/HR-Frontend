@@ -3,7 +3,13 @@ import type { ReactNode } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useAuthContext } from "../hooks/AuthContext";
 import LoginPage from "../pages/auth/LoginPage";
+import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage";
+import ResetPasswordPage from "../pages/auth/ResetPasswordPage";
+import SettingsPage from "../pages/settings/SettingsPage";
 import { DashboardPage } from "../pages/dashboard/DashboardPage";
+import EmployeeListPage from "../pages/employees/EmployeeListPage";
+import EmployeeCreatePage from "../pages/employees/EmployeeCreatePage";
+import EmployeeDetailPage from "../pages/employees/EmployeeDetailPage";
 import DashboardLayout from "../components/layout/DashboardLayout";
 import LoadingSpinner from "../components/common/LoadingSpinner";
 
@@ -23,6 +29,8 @@ export default function AppRoutes() {
     <Routes>
       {/* Public */}
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
 
       {/* Protected */}
       <Route
@@ -35,17 +43,11 @@ export default function AppRoutes() {
       >
         <Route index element={<Navigate to="/dashboard" replace />} />
         <Route path="dashboard" element={<DashboardPage />} />
+        <Route path="settings" element={<SettingsPage />} />
 
-        {/* Uncomment as you build each page:
         <Route path="employees" element={<EmployeeListPage />} />
         <Route path="employees/new" element={<EmployeeCreatePage />} />
         <Route path="employees/:id" element={<EmployeeDetailPage />} />
-        <Route path="recruitment" element={<JobListPage />} />
-        <Route path="recruitment/new" element={<JobCreatePage />} />
-        <Route path="cv-scanning" element={<CVUploadPage />} />
-        <Route path="organization" element={<OrganizationPage />} />
-        <Route path="settings" element={<SettingsPage />} />
-        */}
       </Route>
 
       {/* Fallback */}

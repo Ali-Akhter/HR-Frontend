@@ -16,6 +16,7 @@ import {
 import LogoutIcon from "@mui/icons-material/Logout";
 import MenuIcon from "@mui/icons-material/Menu";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
+import SettingsIcon from "@mui/icons-material/Settings";
 import { useAuthContext } from "../../hooks/AuthContext";
 
 interface NavbarProps {
@@ -64,7 +65,11 @@ export default function Navbar({ onToggleSidebar }: NavbarProps) {
         </Typography>
 
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
-          <Typography variant="body2" color="text.secondary" sx={{ display: { xs: "none", sm: "block" } }}>
+          <Typography
+            variant="body2"
+            color="text.secondary"
+            sx={{ display: { xs: "none", sm: "block" } }}
+          >
             {user?.username ?? ""}
           </Typography>
           <IconButton
@@ -85,6 +90,15 @@ export default function Navbar({ onToggleSidebar }: NavbarProps) {
             transformOrigin={{ vertical: "top", horizontal: "right" }}
           >
             <MenuItem disabled>{user?.username}</MenuItem>
+            <MenuItem
+              onClick={() => {
+                setAnchorEl(null);
+                navigate("/settings");
+              }}
+            >
+              <SettingsIcon fontSize="small" sx={{ mr: 1 }} />
+              Settings
+            </MenuItem>
             <MenuItem onClick={onLogout} disabled={loggingOut}>
               {loggingOut ? (
                 <CircularProgress size={16} sx={{ mr: 1 }} />
