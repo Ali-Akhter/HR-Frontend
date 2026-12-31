@@ -5,7 +5,6 @@ import {
   AppBar,
   Avatar,
   Box,
-  Button,
   CircularProgress,
   IconButton,
   Menu,
@@ -17,7 +16,9 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import MenuIcon from "@mui/icons-material/Menu";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import SettingsIcon from "@mui/icons-material/Settings";
+import SmartToyIcon from "@mui/icons-material/SmartToy";
 import { useAuthContext } from "../../hooks/AuthContext";
+import { useChatbot } from "../chatbot/ChatbotContext";
 
 interface NavbarProps {
   onToggleSidebar?: () => void;
@@ -25,6 +26,7 @@ interface NavbarProps {
 
 export default function Navbar({ onToggleSidebar }: NavbarProps) {
   const { user, logout } = useAuthContext();
+  const { toggle } = useChatbot();
   const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [loggingOut, setLoggingOut] = useState(false);
@@ -65,6 +67,15 @@ export default function Navbar({ onToggleSidebar }: NavbarProps) {
         </Typography>
 
         <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <IconButton
+            onClick={toggle}
+            size="small"
+            aria-label="open HR assistant"
+            title="HR Assistant"
+          >
+            <SmartToyIcon />
+          </IconButton>
+
           <Typography
             variant="body2"
             color="text.secondary"
